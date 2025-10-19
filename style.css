@@ -1,0 +1,128 @@
+body {
+    position: relative;
+    background-color: #ffffff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden; /* evita desplazamiento */
+}
+
+/* Imagen del logo con animación */
+body::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    width: 700px;
+    height: 700px;
+    background: url('Logo_universidad_UTM.png') no-repeat center center;
+    background-size: contain;
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 0;
+
+    /* Animación lateral izquierda a derecha*/
+    animation: moverLogo 12s ease-in-out infinite alternate;
+}
+
+/* Calculadora y pie de página encima del fondo animado */
+.calculator, footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* Definición de la animación */
+@keyframes moverLogo {
+    0% {
+        left: 0;
+    }
+    50% {
+        left: 850px; /* hasta dónde se moverá hacia la derecha */
+    }
+    100% {
+        left: 0;
+    }
+}
+
+/* Caja de la calculadora */
+.calculator {
+    background: rgb(83, 103, 157);
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    padding: 20px;
+    width: 300px;
+    text-align: center;
+}
+
+.calculator h1 {
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+/* Pantalla de la calculadora */
+#display {
+    width: 90%;
+    height: 50px;
+    font-size: 24px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 10px;
+    text-align: right;
+    padding: 10px;
+    background-color: #f2f2f2;
+}
+
+/* Botones */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+button {
+    padding: 15px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background-color: #2f2f47;
+    color: #fff;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    background-color: #4a4a6a;
+}
+
+.equal {
+    background-color: #0078d7;
+}
+
+.equal:hover {
+    background-color: #005ea6;
+}
+
+.clear {
+    background-color: #d9534f;
+}
+
+.clear:hover {
+    background-color: #c9302c;
+}
+
+.zero {
+    grid-column: span 2;
+}
+
+/* Pie de página */
+footer {
+    margin-top: 20px;
+    color: #000000;
+    font-size: 14px;
+    text-align: center;
+}
